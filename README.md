@@ -37,19 +37,6 @@ Tailscale mesh
    └── Other devices: <device-tailscale-ip>
 ```
 
-## UFW Rules
-
-```
-# Applied on the Pi host
-ufw default deny incoming
-ufw default allow outgoing
-ufw allow from <YOUR_LAN_SUBNET> to any port 22    # SSH — LAN only
-ufw allow from 100.64.0.0/10 to any port 22     # SSH — Tailscale
-ufw allow from <YOUR_LAN_SUBNET>                   # All LAN traffic to services
-ufw allow from 100.64.0.0/10                    # All Tailscale traffic
-ufw allow 53                                    # DNS (AdGuard)
-ufw allow 80                                    # AdGuard web UI
-```
 
 ## AdGuard Home
 
@@ -91,11 +78,10 @@ MagicDNS is enabled. Services are reachable at `http://<hostname>:PORT` from any
 
 `scripts/harden.sh` runs all hardening steps in sequence on a fresh Ubuntu 24.04 Pi:
 
-1. UFW setup with LAN + Tailscale rules
-2. AppArmor enforce mode
-3. unattended-upgrades
-4. fail2ban install and enable
-5. auditd install and enable
+1. AppArmor enforce mode
+2. unattended-upgrades
+3. fail2ban install and enable
+4. auditd install and enable
 
 ```bash
 chmod +x scripts/harden.sh
