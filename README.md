@@ -20,10 +20,10 @@ Network security and system hardening for a Raspberry Pi homelab. Covers firewal
 Internet
    │
    ▼
-Verizon Fios Router
-   │  DNS forwarded to Pi (192.168.1.217)
+Router
+   │  DNS forwarded to Pi
    ▼
-Raspberry Pi 4 (192.168.1.217)
+Raspberry Pi 4
    ├── UFW: allow SSH from LAN + Tailscale only
    ├── fail2ban: watching SSH
    ├── AppArmor: enforcing
@@ -32,9 +32,9 @@ Raspberry Pi 4 (192.168.1.217)
        └── Docker: AdGuard Home (port 53, network_mode: host)
           upstream DNS → 1.1.1.1 (Cloudflare)
 
-Tailscale mesh (100.x.x.x)
-   ├── Pi: 100.90.101.35
-   └── Windows PC: 100.111.53.13
+Tailscale mesh
+   ├── Pi: <pi-tailscale-ip>
+   └── Other devices: <device-tailscale-ip>
 ```
 
 ## UFW Rules
@@ -83,15 +83,9 @@ Access any homelab service from anywhere without port-forwarding or a VPN server
 # Install on Pi
 curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
-
-# Install on Mac
-brew install tailscale
-
-# Install on Windows
-winget install Tailscale.Tailscale
 ```
 
-MagicDNS is enabled. Services are reachable at `http://josephpi:PORT` from any Tailscale device.
+MagicDNS is enabled. Services are reachable at `http://<hostname>:PORT` from any Tailscale device.
 
 ## Hardening Script
 
@@ -104,7 +98,6 @@ MagicDNS is enabled. Services are reachable at `http://josephpi:PORT` from any T
 5. auditd install and enable
 
 ```bash
-# On the Pi
 chmod +x scripts/harden.sh
 sudo ./scripts/harden.sh
 ```
@@ -114,8 +107,7 @@ sudo ./scripts/harden.sh
 This setup is designed for a home network where:
 
 - The Pi has no public-facing ports (all remote access goes through Tailscale)
-- Whole-house DNS filtering runs through AdGuard so IoT devices can't beacon out
+- Whole-house DNS filtering runs through AdGuard so IoT devices cannot beacon out
 - SSH is locked to LAN and Tailscale subnets
 - Local services are LAN-only — never exposed to the public internet
 
-This is not an enterprise setup. It does not include IDS/IPS beyond fail2ban.
